@@ -1,0 +1,38 @@
+[package]
+name = "umbra"
+version = "0.1.0"
+edition = "2021"
+description = "Ambient procedural noise mixer for Windows"
+authors = ["cegorach312"]
+license = "MIT"
+repository = "https://github.com/cegorach312/umbra"
+build = "build.rs"
+
+[[bin]]
+name = "umbra"
+path = "src/main.rs"
+
+[dependencies]
+slint = "1.9"
+cpal = "0.15"
+tray-icon = "0.19"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+winreg = "0.52"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+slint-build = "1.9"
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
